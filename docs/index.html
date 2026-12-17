@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unitree 50 Hz Choreography BPM Timeline Linter</title>
+  <meta name="description" content="Zero-dependency Python CLI linting 50 Hz Unitree G1 and R1 multi-robot stage choreography timelines: BPM beat quantization, joint velocity/acceleration ceilings, stage spacing & H2 block.">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; color: #111827; line-height: 1.6; }
+    .banner { background: #f3f4f6; border-left: 4px solid #7c3aed; padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
+    th, td { border: 1px solid #d1d5db; padding: 0.6rem 0.75rem; text-align: left; font-size: 0.94rem; }
+    th { background: #f9fafb; }
+    code { background: #f3f4f6; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    pre { background: #111827; color: #f9fafb; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+    a { color: #7c3aed; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <strong>GUMA Robots Stage Engineering &amp; JiFuBao Fleet Desk</strong><br>
+    Choreography &amp; Fleet Demos: <a href="https://www.lllrobots.com/motion-demo/?utm_source=github_pages&utm_medium=banner&utm_campaign=unitree_bpm_linter">Motion Studio</a> · <a href="https://www.lllrobots.com/studio-demo/?utm_source=github_pages&utm_medium=banner&utm_campaign=unitree_bpm_linter">Robots Studio</a> · <code>400-160-6010</code> · <code>hi@lllrobots.com</code><br>
+    Pre-Owned 48-Pt Inspected Stage Fleet: <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&utm_medium=banner&utm_campaign=unitree_bpm_linter">JiFuBao Guide</a> · <code>400-110-1606</code> · WhatsApp <code>+86 199 0379 9558</code> · <code>hello@info.robotandpet.com</code>
+  </div>
+
+  <h1>unitree-choreography-bpm-timeline-linter</h1>
+  <p>Zero-dependency MIT-licensed Python 3.10+ CLI validating <code>50 Hz</code> multi-robot stage choreography timelines (<code>CSV</code> / <code>JSON</code>) for Unitree <code>G1</code> and <code>R1</code> fleets: BPM beat drift, joint velocity/acceleration limits, formation spacing, and H2 stage-dance blocking.</p>
+
+  <h2>Quick Commands</h2>
+  <pre>PYTHONPATH=src python3 -m unitree_bpm_linter.cli demo --profile g1-29dof --bpm 120
+PYTHONPATH=src python3 -m unitree_bpm_linter.cli lint --input examples/g1_120bpm_show_healthy.json
+PYTHONPATH=src python3 -m unitree_bpm_linter.cli lint --input examples/multi_robot_collision_reject.json --format json</pre>
+
+  <h2>Stage Safety Thresholds</h2>
+  <table>
+    <thead>
+      <tr><th>Profile</th><th>DoF</th><th>Max Vel / Acc</th><th>Beat Drift (Warn / Reject)</th><th>Spacing (Warn / Reject)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>g1-29dof</code></td><td>29</td><td>6.5 rad/s / 45 rad/s^2</td><td>15 ms / 35 ms</td><td>1.20 m / 0.85 m</td></tr>
+      <tr><td><code>g1-23dof</code></td><td>23</td><td>6.5 rad/s / 45 rad/s^2</td><td>15 ms / 35 ms</td><td>1.20 m / 0.85 m</td></tr>
+      <tr><td><code>r1-a7</code></td><td>26</td><td>7.0 rad/s / 50 rad/s^2</td><td>15 ms / 35 ms</td><td>1.10 m / 0.80 m</td></tr>
+      <tr><td><code>h2-humanoid</code></td><td>—</td><td>Blocked (REJECT)</td><td>Excluded from stage dance</td><td>Use G1 or R1</td></tr>
+    </tbody>
+  </table>
+
+  <p>Source code &amp; v1.0.0 release: <a href="https://github.com/guma-robots/unitree-choreography-bpm-timeline-linter">guma-robots/unitree-choreography-bpm-timeline-linter</a> · <a href="BPM_LINTER_ZH_EN.md">Bilingual Matrix</a></p>
+</body>
+</html>

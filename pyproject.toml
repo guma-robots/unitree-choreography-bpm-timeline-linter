@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-bpm-linter"
+version = "1.0.0"
+description = "Zero-dependency Python CLI linting 50 Hz Unitree G1 and R1 multi-robot stage choreography timelines: BPM beat quantization, joint velocity/acceleration ceilings, formation spacing & H2 stage guard."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}
+]
+keywords = ["unitree", "unitree-g1", "unitree-r1", "choreography", "bpm", "stage-robotics", "humanoid-robotics", "linter", "50hz"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Utilities"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/guma-robots/unitree-choreography-bpm-timeline-linter"
+Documentation = "https://guma-robots.github.io/unitree-choreography-bpm-timeline-linter/"
+Issues = "https://github.com/guma-robots/unitree-choreography-bpm-timeline-linter/issues"
+
+[project.scripts]
+unitree-bpm-lint = "unitree_bpm_linter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

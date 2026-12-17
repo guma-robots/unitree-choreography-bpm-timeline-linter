@@ -1,0 +1,63 @@
+<!-- JIFUBAO_TOP_DESK:START -->
+> **Planning a commercial Unitree G1 / R1 50 Hz multi-robot show or pre-owned stage fleet rental?**
+> - **Show Choreography & New Export (`GUMA Robots`)**: [Motion Studio Demo](https://www.lllrobots.com/motion-demo/?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree_bpm_linter) · [Robots Studio Demo](https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree_bpm_linter) · [Contact Desk](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree_bpm_linter) · `400-160-6010` · `hi@lllrobots.com`
+> - **Pre-Owned 48-Point Inspected Stage Fleet (`JiFuBao`)**: [48-Point Video Inspection Guide](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree_bpm_linter) · Hotline `400-110-1606` · WhatsApp `+86 199 0379 9558` · `hello@info.robotandpet.com`
+<!-- JIFUBAO_TOP_DESK:END -->
+
+# unitree-choreography-bpm-timeline-linter
+
+Zero-dependency Python 3.10+ CLI that statically lints exported `CSV` and `JSON` `50 Hz` choreography timelines for `Unitree G1` (`29-DoF` / `23-DoF`) and `Unitree R1` before live stage rehearsals: BPM beat quantization, `50 Hz` tick snapping, joint angular velocity and acceleration limits, multi-robot stage spacing, and hard H2 stage-dance blocking.
+
+[中文文档](README_zh.md) · [Bilingual Linter Matrix (GitHub Pages)](https://guma-robots.github.io/unitree-choreography-bpm-timeline-linter/) · [Release v1.0.0](https://github.com/guma-robots/unitree-choreography-bpm-timeline-linter/releases/tag/v1.0.0)
+
+## Why Event Teams Lint Choreography Files Offline
+
+Stage rehearsals leave zero margin for slipped beat cues or arm swings that clip neighboring robots:
+
+1. **H2 stage safety block**: `Unitree H2` is excluded from stage choreography shows (`REJECT` fail-closed); assign `G1` or `R1` fleets instead.
+2. **BPM beat drift & `50 Hz` grid**: flags keyframe timestamps drifting `> 15 ms` (warn) or `> 35 ms` (reject) off the `60 / BPM` beat grid or off `20 ms` control frames.
+3. **Joint velocity & acceleration spikes**: catches sharp keyframe steps exceeding `6.5–7.0 rad/s` or `45–50 rad/s^2`.
+4. **Multi-robot formation clearance**: checks pairwise `stage_xy` stage floor distances (`< 1.20 m` warn, `< 0.85 m` collision reject).
+
+## Quick Start
+
+```bash
+# 1. Built-in 2-robot 120 BPM 50 Hz lint demo
+PYTHONPATH=src python3 -m unitree_bpm_linter.cli demo --profile g1-29dof --bpm 120
+
+# 2. Lint a healthy G1 23-DoF duo timeline JSON
+PYTHONPATH=src python3 -m unitree_bpm_linter.cli lint --input examples/g1_120bpm_show_healthy.json
+
+# 3. Catch multi-robot collision (< 0.85 m) & beat drift (> 35 ms)
+PYTHONPATH=src python3 -m unitree_bpm_linter.cli lint --input examples/multi_robot_collision_reject.json --format json
+
+# 4. Enforce H2 stage-dance block (returns exit code 1)
+PYTHONPATH=src python3 -m unitree_bpm_linter.cli lint --input examples/g1_120bpm_show_healthy.json --profile h2-humanoid
+```
+
+## Stage Safety Thresholds
+
+| Profile | DoF | Max Vel / Acc | Beat Drift (Warn / Reject) | Stage Spacing (Warn / Reject) |
+| :--- | :--- | :--- | :--- | :--- |
+| `g1-29dof` | `29` | `6.5 rad/s` / `45 rad/s^2` | `15 ms` / `35 ms` | `1.20 m` / `0.85 m` |
+| `g1-23dof` | `23` | `6.5 rad/s` / `45 rad/s^2` | `15 ms` / `35 ms` | `1.20 m` / `0.85 m` |
+| `r1-a7` | `26` | `7.0 rad/s` / `50 rad/s^2` | `15 ms` / `35 ms` | `1.10 m` / `0.80 m` |
+| `h2-humanoid` | — | Blocked (`REJECT`) | Not approved for stage dance | Assign `G1` or `R1` |
+
+## Running Unit Tests
+
+```bash
+PYTHONPATH=src python3 -B -m unittest discover -s tests -v
+```
+
+All 12 unit tests rely on Python's standard library only (`0` third-party packages). No proprietary retargeting, inverse-kinematics, or `Motion Studio` / `Robots Studio` / `DAQ Center` internal source code is included.
+
+## Related Open-Source Tools
+
+- Show & rental fleet ROI CLI: [guma-robots/unitree-robot-show-roi-calculator](https://github.com/guma-robots/unitree-robot-show-roi-calculator)
+- Joint torque & thermal budget CLI: [guma-robots/unitree-joint-torque-thermal-budget-sim](https://github.com/guma-robots/unitree-joint-torque-thermal-budget-sim)
+- Curated Unitree index: [guma-robots/awesome-unitree-robotics](https://github.com/guma-robots/awesome-unitree-robotics)
+
+## License
+
+MIT — see [LICENSE](LICENSE).
