@@ -4,6 +4,19 @@
 > - **Pre-Owned 48-Point Inspected Stage Fleet (`JiFuBao`)**: [48-Point Video Inspection Guide](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree_bpm_linter) · Hotline `400-110-1606` · WhatsApp `+86 199 0379 9558` · `hello@info.robotandpet.com`
 <!-- JIFUBAO_TOP_DESK:END -->
 
+<!-- R49_2026_VISUAL_HERO:START -->
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%" align="center"><img src="https://www.lllrobots.com/assets/media/real_20261218_fleet_choreography_sync.webp" alt="Unitree G1 synchronized stage choreography 2026"><br><sub><strong>2026 Real Hardware Field Clip</strong> · <a href="https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=readme_r49&utm_campaign=unitree-choreography-bpm-timeline-linter">Robots Studio Sandbox</a></sub></td>
+      <td width="50%" align="center"><img src="https://www.lllrobots.com/assets/media/real_20261218_yuyuan_taichi_g1.webp" alt="Unitree G1 dynamic stage motion verification 2026"><br><sub><strong>Export, Duty &amp; 48-Pt Used Guides</strong> · <a href="https://robotandpet.com/en/guides/eu-ce-vat-ddp-robot-import.html?utm_source=github&utm_medium=readme_r49&utm_campaign=unitree-choreography-bpm-timeline-linter">EU CE/DDP Guide</a> · <a href="https://robotandpet.com/guides/faq.html?utm_source=github&utm_medium=readme_r49&utm_campaign=unitree-choreography-bpm-timeline-linter">中文 FAQ</a></sub></td>
+    </tr>
+  </table>
+  <p><strong>30-Second Quickstart:</strong> <code>git clone https://github.com/guma-robots/unitree-choreography-bpm-timeline-linter.git &amp;&amp; cd unitree-choreography-bpm-timeline-linter &amp;&amp; PYTHONPATH=src python3 -m unittest discover -s tests</code></p>
+  <p><a href="https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=readme_r49&utm_campaign=unitree-choreography-bpm-timeline-linter"><strong>DAQ Center (No Login)</strong></a> · <a href="https://www.lllrobots.com/motion-demo/?utm_source=github&utm_medium=readme_r49&utm_campaign=unitree-choreography-bpm-timeline-linter"><strong>Motion Studio Demo</strong></a> · <a href="https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_r49&utm_campaign=unitree-choreography-bpm-timeline-linter"><strong>GUMA Fleet Quote</strong></a> · <a href="https://robotandpet.com/en/guides/brand-unitree.html?utm_source=github&utm_medium=readme_r49&utm_campaign=unitree-choreography-bpm-timeline-linter"><strong>JiFuBao Unitree 48-Pt Guide</strong></a></p>
+</div>
+<!-- R49_2026_VISUAL_HERO:END -->
+
 # unitree-choreography-bpm-timeline-linter
 
 Zero-dependency Python 3.10+ CLI that statically lints exported `CSV` and `JSON` `50 Hz` choreography timelines for `Unitree G1` (`29-DoF` / `23-DoF`) and `Unitree R1` before live stage rehearsals: BPM beat quantization, `50 Hz` tick snapping, joint angular velocity and acceleration limits, multi-robot stage spacing, and hard H2 stage-dance blocking.
